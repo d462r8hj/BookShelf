@@ -1,0 +1,18 @@
+target/
+generated/
+.build/
+dist/
+.DS_Store
+*.xcodeproj/
+build/
+DerivedData/
+xcuserdata/
+# Android
+.gradle/
+local.properties
+*.iml
+.idea/
+android/app/build/
+android/build/
+android/app/src/main/jniLibs/
+android/app/src/main/java/uniffi/

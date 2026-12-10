@@ -1,0 +1,30 @@
+[package]
+name = "bookshelf-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "BookShelf core: Komga, Calibre-Web, OPDS and KOReader sync clients, library store (UniFFI)"
+
+[lib]
+name = "bookshelf_core"
+crate-type = ["lib", "staticlib", "cdylib"]
+
+[dependencies]
+uniffi = "0.32"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+uuid = { version = "1", features = ["v4"] }
+quick-xml = "0.42"
+url = "2.5"
+percent-encoding = "2.3"
+regex = "1.13"
+base64 = "0.22"
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true
