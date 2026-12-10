@@ -149,10 +149,14 @@ struct OPDSFeed {
           if inPublisher, !value.isEmpty { entry?.publisher = value }
         case "author": inAuthor = false
         case "publisher": inPublisher = false
-        case "summary": entry?.summary = value.nilIfEmpty ?? entry?.summary
+        // Read the old value first: "entry?.x = … ?? entry?.x" would access entry
+        // twice at once, which Swift's exclusivity check stops with a crash.
+        case "summary":
+          if let summary = value.nilIfEmpty { entry?.summary = summary }
         case "content": entry?.content = text
         case "updated": entry?.updated = value
-        case "published", "issued", "date": entry?.published = value.nilIfEmpty ?? entry?.published
+        case "published", "issued", "date":
+          if let published = value.nilIfEmpty { entry?.published = published }
         case "entry":
           if let entry { feed.entries.append(entry) }
           self.entry = nil
