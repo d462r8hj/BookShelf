@@ -10,6 +10,10 @@ Apple Books.** Books load on demand, reading progress syncs back to the server, 
 | iPhone, iPad, iPod touch (iOS 15+), Mac (Catalyst) | [`apple/`](apple/) | done: SwiftUI, Liquid Glass on iOS 26 / macOS 26 |
 | Rust core: model, Komga / Calibre-Web / OPDS / KOReader sync clients, library and sync rules | [`bookshelf-core/`](bookshelf-core/) | done, `cargo test` |
 | Android (Jetpack Compose on the Rust core) | [`android/`](android/) | first version: browse, download, sync, open in a reader app |
+| Linux (GTK 4 / libadwaita on the Rust core), Flatpak | [`linux/`](linux/) | first version: browse, download, sync, open in the system's reader |
+| Windows (WinUI 3 on the Rust core) | [`windows/`](windows/) | first version: browse, download, sync, open in the system's reader |
+
+Downloads for every platform are on the [releases page](https://github.com/d462r8hj/BookShelf/releases).
 
 Languages: English and German.
 
@@ -35,6 +39,10 @@ Languages: English and German.
 The Rust core has no network stack of its own: each app passes in an `HttpTransport`
 (URLSession on Apple, OkHttp on Android), so the core is pure Rust and builds for every target without
 native TLS. Bindings come from [UniFFI](https://mozilla.github.io/uniffi-rs/).
+
+On the desktop, [`bookshelf-desktop/`](bookshelf-desktop/) adds what the mobile apps do in their own
+language: an HTTP transport (ureq with rustls), downloads, the server list, secrets, translations and a
+JSON-over-C interface (`bs_call`) for the Windows app. The Linux app links it directly.
 
 The Apple app still has its own Swift implementation of the clients; moving it onto the core is in
 [BACKLOG.md](BACKLOG.md).
@@ -72,6 +80,28 @@ cd android && gradle assembleDebug
 ```
 
 GitHub Actions builds the APK on every push (`.github/workflows/ci.yml`, artifact `BookShelf-android`).
+
+### Linux
+
+Requirements: Rust, GTK 4.16+ and libadwaita 1.6+ development files.
+
+```bash
+cargo run --release --manifest-path linux/Cargo.toml
+# Flatpak (GNOME 51 runtime):
+flatpak-builder --user --install-deps-from=flathub --install build linux/flatpak/de.raphaelhenkel.BookShelf.yml
+```
+
+### Windows
+
+Requirements: Rust (MSVC), .NET 8 SDK, Visual Studio Build Tools with the Windows SDK.
+
+```powershell
+cargo build --release -p bookshelf-desktop
+cd windows\BookShelf
+dotnet publish -c Release -r win-x64 -p:Platform=x64 -o ..\..\dist\BookShelf
+```
+
+The result is self-contained (Windows App SDK included); start `BookShelf.exe`.
 
 ## License
 

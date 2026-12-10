@@ -1,0 +1,40 @@
+# Local build: flatpak-builder --user --install-deps-from=flathub build linux/flatpak/de.raphaelhenkel.BookShelf.yml
+# Cargo fetches crates during the build (network allowed for this local manifest).
+app-id: de.raphaelhenkel.BookShelf
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: bookshelf
+finish-args:
+  - --share=network
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  build-args:
+    - --share=network
+  env:
+    CARGO_HOME: /run/build/bookshelf/cargo
+modules:
+  - name: bookshelf
+    buildsystem: simple
+    build-commands:
+      - cargo build --release --locked --manifest-path linux/Cargo.toml
+      - install -Dm755 linux/target/release/bookshelf /app/bin/bookshelf
+      - install -Dm644 linux/data/de.raphaelhenkel.BookShelf.desktop /app/share/applications/de.raphaelhenkel.BookShelf.desktop
+      - install -Dm644 linux/data/de.raphaelhenkel.BookShelf.metainfo.xml /app/share/metainfo/de.raphaelhenkel.BookShelf.metainfo.xml
+      - install -Dm644 linux/data/de.raphaelhenkel.BookShelf.png /app/share/icons/hicolor/512x512/apps/de.raphaelhenkel.BookShelf.png
+    sources:
+      - type: dir
+        path: ../..
+        skip:
+          - .git
+          - android
+          - apple
+          - windows
+          - target
+          - linux/target

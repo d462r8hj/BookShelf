@@ -1,0 +1,20 @@
+[package]
+name = "bookshelf-gtk"
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+description = "BookShelf for Linux (GTK 4 / libadwaita)"
+
+[[bin]]
+name = "bookshelf"
+path = "src/main.rs"
+
+[dependencies]
+bookshelf-core = { path = "../bookshelf-core", features = ["native-http"] }
+bookshelf-desktop = { path = "../bookshelf-desktop" }
+gtk = { package = "gtk4", version = "0.9", features = ["v4_16"] }
+adw = { package = "libadwaita", version = "0.7", features = ["v1_6"] }
+
+[profile.release]
+lto = true
+strip = true

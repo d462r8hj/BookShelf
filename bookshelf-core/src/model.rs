@@ -328,7 +328,8 @@ impl CatalogRef {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, uniffi::Record)]
+#[serde(rename_all = "camelCase")]
 pub struct CatalogFolder {
     pub reference: CatalogRef,
     pub subtitle: Option<String>,
@@ -353,7 +354,8 @@ impl CatalogFolder {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, uniffi::Record)]
+#[serde(rename_all = "camelCase")]
 pub struct CatalogPage {
     pub title: String,
     pub label: Option<Label>,
@@ -362,7 +364,8 @@ pub struct CatalogPage {
     pub next: Option<CatalogRef>,
 }
 
-#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, uniffi::Record)]
+#[serde(rename_all = "camelCase")]
 pub struct Shelf {
     pub id: String,
     pub label: Label,
@@ -407,7 +410,8 @@ impl ReadingPosition {
 }
 
 /// Progress stored on a server.
-#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, uniffi::Record)]
+#[serde(rename_all = "camelCase")]
 pub struct RemoteProgress {
     pub position: ReadingPosition,
     /// Unix milliseconds.
@@ -415,7 +419,8 @@ pub struct RemoteProgress {
 }
 
 /// Who is reading: sent with progress so a device can skip its own updates.
-#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, uniffi::Record)]
+#[serde(rename_all = "camelCase")]
 pub struct DeviceInfo {
     pub id: String,
     pub name: String,

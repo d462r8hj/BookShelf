@@ -22,6 +22,11 @@ url = "2.5"
 percent-encoding = "2.3"
 regex = "1.13"
 base64 = "0.22"
+ureq = { version = "3.5", optional = true }
+
+[features]
+# A blocking HTTP transport for desktop apps (Apple and Android bring their own).
+native-http = ["dep:ureq"]
 
 [dev-dependencies]
 tempfile = "3"

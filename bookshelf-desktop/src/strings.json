@@ -1,0 +1,490 @@
+{
+ "about": {
+  "de": "Über",
+  "en": "About"
+ },
+ "add_server": {
+  "de": "Server hinzufügen",
+  "en": "Add Server"
+ },
+ "add_to_library": {
+  "de": "Zur Bibliothek hinzufügen",
+  "en": "Add to Library"
+ },
+ "address": {
+  "de": "Adresse",
+  "en": "Address"
+ },
+ "api_key": {
+  "de": "API-Schlüssel",
+  "en": "API key"
+ },
+ "app_name": {
+  "de": "BookShelf",
+  "en": "BookShelf"
+ },
+ "back": {
+  "de": "Zurück",
+  "en": "Back"
+ },
+ "badge_new": {
+  "de": "NEU",
+  "en": "NEW"
+ },
+ "badge_read": {
+  "de": "GELESEN",
+  "en": "READ"
+ },
+ "book_count_one": {
+  "de": "%d Buch",
+  "en": "%d book"
+ },
+ "book_count_other": {
+  "de": "%d Bücher",
+  "en": "%d books"
+ },
+ "cancel": {
+  "de": "Abbrechen",
+  "en": "Cancel"
+ },
+ "cancel_download": {
+  "de": "Download abbrechen",
+  "en": "Cancel Download"
+ },
+ "close": {
+  "de": "Schließen",
+  "en": "Close"
+ },
+ "connection_failed": {
+  "de": "Verbindung fehlgeschlagen: %1$s",
+  "en": "Connection failed: %1$s"
+ },
+ "continue_percent": {
+  "de": "Weiterlesen · %1$d %%",
+  "en": "Continue · %1$d%%"
+ },
+ "core_version": {
+  "de": "Rust-Core",
+  "en": "Rust core"
+ },
+ "delete_all": {
+  "de": "Alles löschen",
+  "en": "Delete All"
+ },
+ "delete_all_local": {
+  "de": "Alle lokalen Dateien löschen",
+  "en": "Delete All Local Files"
+ },
+ "delete_all_local_message": {
+  "de": "Alle geladenen Bücher, umgewandelten Dateien und Cover werden von diesem Gerät gelöscht. Auf den Servern bleibt alles erhalten.",
+  "en": "All downloaded books, converted files and covers are deleted from this device. Nothing changes on your servers."
+ },
+ "delete_all_local_question": {
+  "de": "Alle lokalen Dateien löschen?",
+  "en": "Delete all local files?"
+ },
+ "deleted_bytes": {
+  "de": "%1$s freigegeben",
+  "en": "Freed %1$s"
+ },
+ "description": {
+  "de": "Beschreibung",
+  "en": "Description"
+ },
+ "download": {
+  "de": "Laden",
+  "en": "Download"
+ },
+ "downloaded": {
+  "de": "Geladen",
+  "en": "Downloaded"
+ },
+ "downloaded_books": {
+  "de": "Geladene Bücher",
+  "en": "Downloaded Books"
+ },
+ "downloading": {
+  "de": "Wird geladen … %1$d %%",
+  "en": "Downloading … %1$d%%"
+ },
+ "edit_server": {
+  "de": "Server bearbeiten",
+  "en": "Edit Server"
+ },
+ "error_calibre_login": {
+  "de": "Anmeldung bei Calibre-Web fehlgeschlagen.",
+  "en": "Signing in to Calibre-Web failed."
+ },
+ "error_forbidden": {
+  "de": "Keine Berechtigung für diesen Inhalt.",
+  "en": "You don’t have access to this content."
+ },
+ "error_invalid": {
+  "de": "Ungültige Adresse (%1$s).",
+  "en": "Invalid address (%1$s)."
+ },
+ "error_io": {
+  "de": "Die Datei konnte nicht gespeichert werden (%1$s).",
+  "en": "The file could not be saved (%1$s)."
+ },
+ "error_network": {
+  "de": "Der Server ist nicht erreichbar (%1$s).",
+  "en": "The server could not be reached (%1$s)."
+ },
+ "error_no_file": {
+  "de": "Für dieses Buch gibt es keine Datei.",
+  "en": "There is no file for this book."
+ },
+ "error_not_found": {
+  "de": "Nicht gefunden (%1$s).",
+  "en": "Not found (%1$s)."
+ },
+ "error_parse": {
+  "de": "Die Antwort des Servers konnte nicht gelesen werden.",
+  "en": "The server’s answer could not be read."
+ },
+ "error_read_state": {
+  "de": "Der Gelesen-Status konnte nicht geändert werden.",
+  "en": "The read status could not be changed."
+ },
+ "error_server": {
+  "de": "Serverfehler (%1$d).",
+  "en": "Server error (%1$d)."
+ },
+ "error_status": {
+  "de": "Unerwartete Antwort des Servers (%1$d).",
+  "en": "Unexpected server response (%1$d)."
+ },
+ "error_unauthorized": {
+  "de": "Anmeldung fehlgeschlagen. Bitte Benutzername und Passwort prüfen.",
+  "en": "Sign-in failed. Please check your username and password."
+ },
+ "filter_all": {
+  "de": "Alle",
+  "en": "All"
+ },
+ "filter_downloaded": {
+  "de": "Geladen",
+  "en": "Downloaded"
+ },
+ "filter_finished": {
+  "de": "Gelesen",
+  "en": "Read"
+ },
+ "filter_started": {
+  "de": "Begonnen",
+  "en": "Started"
+ },
+ "format": {
+  "de": "Format",
+  "en": "Format"
+ },
+ "format_not_supported": {
+  "de": "Das Format %1$s wird nicht unterstützt.",
+  "en": "The %1$s format is not supported."
+ },
+ "hint_calibre": {
+  "de": "Adresse von Calibre-Web (ohne /opds). Bücher kommen über OPDS, „Gelesen“ wird synchronisiert.",
+  "en": "Calibre-Web address (without /opds). Books come through OPDS; “Read” is synced."
+ },
+ "hint_komga": {
+  "de": "Adresse von Komga, z. B. https://komga.example.com. Fortschritt und „Gelesen“ werden synchronisiert.",
+  "en": "Komga address, e.g. https://komga.example.com. Progress and “Read” are synced."
+ },
+ "hint_opds": {
+  "de": "Vollständige Adresse des OPDS-Katalogs.",
+  "en": "Full address of the OPDS catalog."
+ },
+ "in_your_library": {
+  "de": "In deiner Bibliothek",
+  "en": "In Your Library"
+ },
+ "invalid_address": {
+  "de": "Bitte eine gültige Adresse eingeben.",
+  "en": "Please enter a valid address."
+ },
+ "kind": {
+  "de": "Art",
+  "en": "Type"
+ },
+ "kind_calibre": {
+  "de": "Calibre-Web",
+  "en": "Calibre-Web"
+ },
+ "kind_komga": {
+  "de": "Komga",
+  "en": "Komga"
+ },
+ "kind_opds": {
+  "de": "OPDS-Katalog",
+  "en": "OPDS Catalog"
+ },
+ "kosync": {
+  "de": "KOReader-Sync",
+  "en": "KOReader Sync"
+ },
+ "kosync_hint": {
+  "de": "Optional: ein KOReader-Sync-Server für den Lesefortschritt, etwa der von Calibre-Web-Automated.",
+  "en": "Optional: a KOReader sync server for reading progress, such as the one in Calibre-Web-Automated."
+ },
+ "label_all_books_in": {
+  "de": "%1$s: Alle Bücher",
+  "en": "%1$s: All Books"
+ },
+ "label_books": {
+  "de": "Bücher",
+  "en": "Books"
+ },
+ "label_collections": {
+  "de": "Sammlungen",
+  "en": "Collections"
+ },
+ "label_continue_reading": {
+  "de": "Weiterlesen",
+  "en": "Continue Reading"
+ },
+ "label_discover": {
+  "de": "Entdecken",
+  "en": "Discover"
+ },
+ "label_on_deck": {
+  "de": "Als Nächstes",
+  "en": "On Deck"
+ },
+ "label_reading_lists": {
+  "de": "Leselisten",
+  "en": "Reading Lists"
+ },
+ "label_recently_added": {
+  "de": "Neu hinzugefügt",
+  "en": "Recently Added"
+ },
+ "label_series": {
+  "de": "Serien",
+  "en": "Series"
+ },
+ "less": {
+  "de": "Weniger",
+  "en": "Less"
+ },
+ "library_empty": {
+  "de": "Bücher, die du öffnest, lädst oder hinzufügst, erscheinen hier. Unter „Kataloge“ findest du alle Bücher deiner Server.",
+  "en": "Books you open, download or add appear here. “Catalogs” lists every book on your servers."
+ },
+ "load_more": {
+  "de": "Mehr laden",
+  "en": "Load More"
+ },
+ "loading_failed": {
+  "de": "Laden fehlgeschlagen",
+  "en": "Loading Failed"
+ },
+ "mark_read": {
+  "de": "Als gelesen markieren",
+  "en": "Mark as Read"
+ },
+ "mark_unread": {
+  "de": "Als ungelesen markieren",
+  "en": "Mark as Unread"
+ },
+ "more": {
+  "de": "Mehr",
+  "en": "More"
+ },
+ "name_optional": {
+  "de": "Name (optional)",
+  "en": "Name (optional)"
+ },
+ "no_books_yet": {
+  "de": "Noch keine Bücher",
+  "en": "No Books Yet"
+ },
+ "no_reader_app": {
+  "de": "Keine App auf diesem Gerät kann %1$s-Dateien öffnen.",
+  "en": "No app on this device can open %1$s files."
+ },
+ "no_results": {
+  "de": "Keine Treffer",
+  "en": "No Results"
+ },
+ "no_server": {
+  "de": "Kein Server",
+  "en": "No Server"
+ },
+ "no_server_message": {
+  "de": "Füge in den Einstellungen einen Server hinzu.",
+  "en": "Add a server in Settings."
+ },
+ "nothing_here": {
+  "de": "Hier ist nichts",
+  "en": "Nothing Here"
+ },
+ "offline": {
+  "de": "Offline",
+  "en": "Offline"
+ },
+ "open_file": {
+  "de": "Öffnen",
+  "en": "Open"
+ },
+ "open_with": {
+  "de": "Öffnen mit …",
+  "en": "Open with …"
+ },
+ "opened_externally": {
+  "de": "Im Standard-Leseprogramm geöffnet.",
+  "en": "Opened in your default reader."
+ },
+ "pages": {
+  "de": "Seiten",
+  "en": "Pages"
+ },
+ "password": {
+  "de": "Passwort",
+  "en": "Password"
+ },
+ "percent_read": {
+  "de": "%1$d %% gelesen",
+  "en": "%1$d%% read"
+ },
+ "published": {
+  "de": "Erschienen",
+  "en": "Published"
+ },
+ "publisher": {
+  "de": "Verlag",
+  "en": "Publisher"
+ },
+ "read": {
+  "de": "Lesen",
+  "en": "Read"
+ },
+ "read_again": {
+  "de": "Erneut lesen",
+  "en": "Read Again"
+ },
+ "recently_read": {
+  "de": "Zuletzt gelesen",
+  "en": "Recently Read"
+ },
+ "refresh": {
+  "de": "Aktualisieren",
+  "en": "Refresh"
+ },
+ "remove": {
+  "de": "Entfernen",
+  "en": "Remove"
+ },
+ "remove_download": {
+  "de": "Download entfernen",
+  "en": "Remove Download"
+ },
+ "remove_from_library": {
+  "de": "Aus Bibliothek entfernen",
+  "en": "Remove from Library"
+ },
+ "remove_server_message": {
+  "de": "Geladene Bücher und der Lesefortschritt dieses Servers werden vom Gerät gelöscht.",
+  "en": "This server’s downloaded books and reading progress are deleted from this device."
+ },
+ "remove_server_question": {
+  "de": "Server entfernen?",
+  "en": "Remove server?"
+ },
+ "save": {
+  "de": "Sichern",
+  "en": "Save"
+ },
+ "search_empty": {
+  "de": "Suche nach Titel, Autor oder Serie in deiner Bibliothek und auf allen Servern.",
+  "en": "Search by title, author or series in your library and on all servers."
+ },
+ "search_hint": {
+  "de": "Titel, Autor, Serie",
+  "en": "Title, author, series"
+ },
+ "series_line": {
+  "de": "%1$s · Band %2$s",
+  "en": "%1$s · Book %2$s"
+ },
+ "server": {
+  "de": "Server",
+  "en": "Server"
+ },
+ "servers": {
+  "de": "Server",
+  "en": "Servers"
+ },
+ "servers_footer": {
+  "de": "Komga, Calibre-Web und andere OPDS-Kataloge.",
+  "en": "Komga, Calibre-Web and other OPDS catalogs."
+ },
+ "settings": {
+  "de": "Einstellungen",
+  "en": "Settings"
+ },
+ "shelf_on_server": {
+  "de": "%1$s · %2$s",
+  "en": "%1$s · %2$s"
+ },
+ "size": {
+  "de": "Größe",
+  "en": "Size"
+ },
+ "storage": {
+  "de": "Speicher",
+  "en": "Storage"
+ },
+ "storage_footer": {
+  "de": "Geladene Bücher bleiben ohne Verbindung lesbar. Lesefortschritt und Bibliothek bleiben beim Löschen erhalten.",
+  "en": "Downloaded books stay readable offline. Deleting keeps your reading progress and library."
+ },
+ "streaming_not_supported": {
+  "de": "Seitenweises Lesen gibt es unter Android noch nicht. Lade das Buch stattdessen.",
+  "en": "Page streaming is not available on Android yet. Download the book instead."
+ },
+ "tab_catalogs": {
+  "de": "Kataloge",
+  "en": "Catalogs"
+ },
+ "tab_library": {
+  "de": "Bibliothek",
+  "en": "Library"
+ },
+ "tab_reading_now": {
+  "de": "Jetzt lesen",
+  "en": "Reading Now"
+ },
+ "tab_search": {
+  "de": "Suche",
+  "en": "Search"
+ },
+ "tags": {
+  "de": "Schlagwörter",
+  "en": "Tags"
+ },
+ "try_again": {
+  "de": "Erneut versuchen",
+  "en": "Try Again"
+ },
+ "use_api_key": {
+  "de": "API-Schlüssel verwenden",
+  "en": "Use API key"
+ },
+ "username": {
+  "de": "Benutzername",
+  "en": "Username"
+ },
+ "version": {
+  "de": "Version",
+  "en": "Version"
+ },
+ "welcome_message": {
+  "de": "Verbinde einen Komga-, Calibre-Web- oder OPDS-Server, um deine Bücher zu lesen.",
+  "en": "Connect a Komga, Calibre-Web or OPDS server to read your books."
+ },
+ "welcome_title": {
+  "de": "Willkommen bei BookShelf",
+  "en": "Welcome to BookShelf"
+ }
+}

@@ -17,10 +17,12 @@ mod komga;
 mod kosync;
 mod md5;
 mod model;
+#[cfg(feature = "native-http")]
+pub mod native;
 mod opds;
 mod store;
 
-pub use client::ServerClient;
+pub use client::{ServerClient, normalize_server_url};
 pub use error::CoreError;
 pub use http::{HttpHeader, HttpRequest, HttpResponse, HttpTransport};
 pub use kosync::koreader_digest;

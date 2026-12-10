@@ -1,6 +1,7 @@
 [workspace]
-members = ["bookshelf-core", "uniffi-bindgen"]
+members = ["bookshelf-core", "bookshelf-desktop", "uniffi-bindgen"]
 resolver = "3"
+exclude = ["linux"]
 
 [workspace.package]
 version = "0.1.0"

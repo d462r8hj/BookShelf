@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>de.raphaelhenkel.BookShelf</id>
+  <name>BookShelf</name>
+  <summary>Books from Komga, Calibre-Web and OPDS servers</summary>
+  <summary xml:lang="de">Bücher von Komga-, Calibre-Web- und OPDS-Servern</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="de.raphaelhenkel"><name>d462r8hj</name></developer>
+  <description>
+    <p>Browse several Komga, Calibre-Web and OPDS servers in one library, download books, keep read status in sync and open them in your reader app.</p>
+  </description>
+  <launchable type="desktop-id">de.raphaelhenkel.BookShelf.desktop</launchable>
+  <url type="homepage">https://github.com/d462r8hj/BookShelf</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-12-10"/>
+  </releases>
+</component>

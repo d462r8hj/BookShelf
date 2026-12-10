@@ -1,0 +1,19 @@
+[package]
+name = "bookshelf-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "BookShelf desktop service: state, downloads, translations and a C ABI for the Windows app"
+
+[lib]
+name = "bookshelf_desktop"
+crate-type = ["lib", "cdylib"]
+
+[dependencies]
+bookshelf-core = { path = "../bookshelf-core", features = ["native-http"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+tempfile = "3"

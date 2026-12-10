@@ -1,5 +1,6 @@
 /// Errors the core reports. The apps turn each variant into a localized message.
-#[derive(Debug, Clone, PartialEq, thiserror::Error, uniffi::Error)]
+#[derive(Debug, Clone, PartialEq, thiserror::Error, serde::Serialize, uniffi::Error)]
+#[serde(tag = "kind", rename_all = "camelCase")]
 pub enum CoreError {
     /// The transport could not reach the server.
     #[error("network error: {detail}")]

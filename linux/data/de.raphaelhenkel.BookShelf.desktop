@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=BookShelf
+Comment=Read books from Komga, Calibre-Web and OPDS servers
+Comment[de]=Bücher von Komga-, Calibre-Web- und OPDS-Servern lesen
+Exec=bookshelf
+Icon=de.raphaelhenkel.BookShelf
+Terminal=false
+Categories=Office;Viewer;Literature;
+Keywords=ebook;epub;comic;komga;calibre;opds;
+StartupWMClass=bookshelf
