@@ -148,7 +148,7 @@ fn build(application: &adw::Application) {
         &library_page(&app),
         Some("library"),
         &tr("tab_library", &[]),
-        "library-symbolic",
+        "view-grid-symbolic",
     );
     stack.add_titled_with_icon(
         &catalogs,
@@ -522,7 +522,7 @@ fn load_library(app: &AppRef) {
         app.library.append(&status(
             &tr("no_books_yet", &[]),
             &tr("library_empty", &[]),
-            "library-symbolic",
+            "view-grid-symbolic",
         ));
         return;
     }
