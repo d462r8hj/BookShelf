@@ -25,7 +25,7 @@ pub use error::CoreError;
 pub use http::{HttpHeader, HttpRequest, HttpResponse, HttpTransport};
 pub use kosync::koreader_digest;
 pub use model::*;
-pub use store::{Library, ServerStore};
+pub use store::{BookLibrary, ServerStore};
 
 /// Version of the core, for the apps' About screens.
 #[uniffi::export]

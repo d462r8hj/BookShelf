@@ -51,12 +51,12 @@ fn safe_name(id: &str) -> String {
 // MARK: Library
 
 #[derive(uniffi::Object)]
-pub struct Library {
+pub struct BookLibrary {
     data_dir: PathBuf,
     entries: Mutex<HashMap<String, LibraryEntry>>,
 }
 
-impl Library {
+impl BookLibrary {
     fn lock(&self) -> MutexGuard<'_, HashMap<String, LibraryEntry>> {
         self.entries.lock().unwrap_or_else(|e| e.into_inner())
     }
@@ -123,7 +123,7 @@ impl Library {
 }
 
 #[uniffi::export]
-impl Library {
+impl BookLibrary {
     /// Opens (or creates) the library in `data_dir`.
     #[uniffi::constructor]
     pub fn new(data_dir: String) -> Result<Arc<Self>> {
@@ -133,7 +133,7 @@ impl Library {
             Ok(data) => serde_json::from_slice(&data).unwrap_or_default(),
             Err(_) => HashMap::new(),
         };
-        Ok(Arc::new(Library {
+        Ok(Arc::new(BookLibrary {
             data_dir,
             entries: Mutex::new(entries),
         }))
@@ -453,7 +453,7 @@ mod tests {
     #[test]
     fn positions_and_sync_rule() {
         let dir = tempfile::tempdir().unwrap();
-        let library = Library::new(dir.path().to_string_lossy().into()).unwrap();
+        let library = BookLibrary::new(dir.path().to_string_lossy().into()).unwrap();
         let b = book("1");
         library.mark_opened(b.clone()).unwrap();
         library
@@ -496,14 +496,14 @@ mod tests {
         assert!(library.currently_reading(vec!["SRV".into()]).is_empty());
 
         // Everything survives a restart.
-        let reopened = Library::new(dir.path().to_string_lossy().into()).unwrap();
+        let reopened = BookLibrary::new(dir.path().to_string_lossy().into()).unwrap();
         assert!(entry_is_finished(&reopened.entry(b.id.clone()).unwrap()));
     }
 
     #[test]
     fn finished_is_reported_once() {
         let dir = tempfile::tempdir().unwrap();
-        let library = Library::new(dir.path().to_string_lossy().into()).unwrap();
+        let library = BookLibrary::new(dir.path().to_string_lossy().into()).unwrap();
         let b = book("2");
         let mut done = ReadingPosition::at(1.0);
         done.finished = true;
@@ -518,7 +518,7 @@ mod tests {
     fn downloads_and_delete_all() {
         let dir = tempfile::tempdir().unwrap();
         let cache = tempfile::tempdir().unwrap();
-        let library = Library::new(dir.path().join("data").to_string_lossy().into()).unwrap();
+        let library = BookLibrary::new(dir.path().join("data").to_string_lossy().into()).unwrap();
         let b = book("urn:uuid:3");
         library.add(b.clone()).unwrap();
         let path = library.download_path(b.clone());

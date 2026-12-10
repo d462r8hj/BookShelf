@@ -7,10 +7,10 @@ the Rust core implements every server protocol, and the Android app browses, dow
 
 - **Built-in reader.** Today a downloaded book opens in another app (`ACTION_VIEW`), so reading positions are
   only pulled from the server, not pushed. Next: [Readium Kotlin toolkit](https://github.com/readium/kotlin-toolkit)
-  for EPUB and PDF with `Library.updatePosition` / `ServerClient.pushProgress`, the same way the Apple reader does.
+  for EPUB and PDF with `BookLibrary.updatePosition` / `ServerClient.pushProgress`, the same way the Apple reader does.
 - **Comics:** CBZ pages and Komga page streaming (`ServerClient.pageUrls`) in a pager with right-to-left support.
 - **MOBI / AZW3:** convert with libmobi through the NDK (the Apple app's `Conversion.swift` is the reference).
-- Retry pending positions (`Library.pendingSync`) with WorkManager when the network returns.
+- Retry pending positions (`BookLibrary.pendingSync`) with WorkManager when the network returns.
 - Release signing with a real key, Play Store / F-Droid metadata.
 
 ## Apple

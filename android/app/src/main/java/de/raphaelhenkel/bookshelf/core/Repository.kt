@@ -26,7 +26,7 @@ import uniffi.bookshelf_core.CatalogPage
 import uniffi.bookshelf_core.CatalogRef
 import uniffi.bookshelf_core.CoreException
 import uniffi.bookshelf_core.DeviceInfo
-import uniffi.bookshelf_core.Library
+import uniffi.bookshelf_core.BookLibrary
 import uniffi.bookshelf_core.LibraryEntry
 import uniffi.bookshelf_core.ServerClient
 import uniffi.bookshelf_core.ServerConfig
@@ -44,7 +44,7 @@ class Repository(private val context: Context) {
         .build()
     private val transport = OkHttpTransport(http)
     private val dataDir = File(context.filesDir, "bookshelf").path
-    private val library = Library(dataDir)
+    private val library = BookLibrary(dataDir)
     private val serverStore = ServerStore(dataDir)
     private val secrets = Secrets(context)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
